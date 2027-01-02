@@ -66,6 +66,9 @@ async function run(){
   await tab(e,'range');
   {const iso=(d)=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;e._rgFrom=iso(new Date(Y,now.getMonth()-3,1));e._rgTo=iso(now);e._loadRange();e._render();await wait(1500);
    const b=q(e,'.gs-bars').children;ok('Zeitraum über 3 Monate: ein Balken je Monat, nicht das ganze Jahr',b.length===4,b.length);}
+  // #286: mit long_term zeigen die Balken im Jahr das gewählte Jahr (Vorjahr 12 × 120), nicht das laufende
+  e=mount({...base,gas_total:'sensor.gas',long_term:true});await wait(2000);await tab(e,'year');e._years=()=>({cur:Y-1,min:Y-1,max:Y});e._render();await wait(1500);
+  {const b=[...q(e,'.gs-bars').children];ok('#286 Vorjahr: 12 Monatsbalken mit je 120 kWh, keiner als laufend markiert',t(e,'gasE')===de(1440,0)&&b.length===12&&b.every(x=>/120 kWh/.test(x.title))&&!b.some(x=>x.classList.contains('cur')),t(e,'gasE')+' | '+b.map(x=>x.title.split(':')[1]).join(','));}
   e=mount({...base,gas_total:'sensor.gas'},'m³');await wait(2000);await tab(e,'month');
   ok('m³ ohne Umrechnung: Anzeige in m³, ohne Preis keine Kosten',t(e,'gasE')==='100'&&f(e,'gasU')==='m³'&&t(e,'gasC')==='—',t(e,'gasE')+' '+f(e,'gasU')+' '+t(e,'gasC'));
   document.getElementById('res').textContent=`${fail?'FEHLER '+fail:'ALLE OK'}\n`+lines.join('\n');

@@ -1680,7 +1680,11 @@ footer{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(160px,calc(
         else if (nd <= 62) for (let i = 0; i < nd; i++) { const dt = new Date(sp.a.getFullYear(), sp.a.getMonth(), sp.a.getDate() + i), a = dt.getTime(); slots.push({ v: G ? byT(G.days, a, a + 864e5) : 0, lb: nd <= 7 ? dt.toLocaleDateString(WD.state.loc, { weekday: 'short' }).slice(0, 2) : dt.getDate() === 1 || dt.getDate() % 5 === 0 ? String(dt.getDate()) : '', tip: dt.toLocaleDateString(WD.state.loc, nd <= 7 ? { weekday: 'short', day: '2-digit', month: '2-digit' } : { day: '2-digit', month: '2-digit' }), cur: a === d0, fee: DAYF, done: a <= now.getTime() }); }
         else for (let d = new Date(sp.a.getFullYear(), sp.a.getMonth(), 1); d <= sp.b; d = new Date(d.getFullYear(), d.getMonth() + 1, 1)) { const y = d.getFullYear(), m = d.getMonth(), isCur = y === yr && m === now.getMonth(); slots.push({ v: M[key(y, m)] || 0, lb: String(MON[m]).slice(0, 1), tip: `${MON[m]} ${y}`, cur: isCur, fee: isCur ? DAYF * now.getDate() : bf, done: d.getTime() <= now.getTime() }); }
       }
-      else for (let i = 0; i < 12; i++) slots.push({ v: M[key(yr, i)] || 0, lb: String(MON[i]).slice(0, 1), tip: MON[i], cur: i === now.getMonth(), fee: i === now.getMonth() ? DAYF * now.getDate() : bf, done: i <= now.getMonth() });
+      else {
+        // #286: Jahr mit long_term zeigt das gewählte Jahr (z. B. 2026), nicht immer das laufende
+        const Y = p === 'year' && c._lt ? this._years().cur : yr, thisY = Y === yr;
+        for (let i = 0; i < 12; i++) { const isCur = thisY && i === now.getMonth(); slots.push({ v: M[key(Y, i)] || 0, lb: String(MON[i]).slice(0, 1), tip: thisY ? MON[i] : `${MON[i]} ${Y}`, cur: isCur, fee: isCur ? DAYF * now.getDate() : bf, done: !thisY || i <= now.getMonth() }); }
+      }
       const mx = Math.max(...slots.map((x) => x.v), 1e-9), many = slots.length > 12;
       const bars = el.querySelector('.gs-bars'), lb = el.querySelector('.gs-lb');
       if (bars.children.length !== slots.length) { bars.innerHTML = slots.map(() => '<div></div>').join(''); lb.innerHTML = slots.map(() => '<span></span>').join(''); }

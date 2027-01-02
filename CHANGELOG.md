@@ -2,6 +2,9 @@
 
 ## Unveröffentlicht
 - **Energiefluss: E-Auto als eigene Kachel** ([#249](https://github.com/msucimaker3112/energy-cockpit/issues/249), Tommy): neuer Abschnitt „E-Autos“ (`cars`) im Formular und `consumers[].ev.tile: true`. Große Kachel links über Solar mit Zeichnung, Status, Ladestand und Ladeziel. Diese Autos zählen nicht mit. Ohne die neuen Einstellungen bleibt alles wie bisher.
+## 0.53.1
+Fehlerbehebung zu 0.53.0.
+- **Statistik, Gas im Jahr mit `long_term`** ([#286](https://github.com/msucimaker3112/energy-cockpit/issues/286)): Beim Blick auf ein früheres Jahr (z. B. 2026) standen die Gasbalken beim laufenden Jahr, also nur im Januar. Die Summe stimmte. Jetzt zeigen die zwölf Balken das gewählte Jahr.
 
 ## 0.53.0
 Fasst die Vorabversionen 0.53.0-beta.1 bis beta.24 zusammen (Einzelheiten darunter): neue Karte E-Auto & Wallbox, einheitlicher Look für alle Karten (`look: classic` für das bisherige Aussehen), Wärmepumpe, Generator, AC/DC-Hybrid, zweiter Netzzähler, Statistik zum Blättern mit Gas und freiem Zeitraum, Dänisch und Ukrainisch. Dazu:
