@@ -1,4 +1,4 @@
-/*! energy-cockpit v0.53.0-beta.24 - MIT License */
+/*! energy-cockpit v0.53.0 - MIT License */
 /* ---- common.js ---- */
 /* Gemeinsame Helfer für alle energy-cockpit-Karten. Wird im Bundle als globales Objekt WD bereitgestellt. */
 const WD = (() => {
@@ -619,7 +619,7 @@ if (typeof globalThis !== 'undefined') globalThis.WD = WD;
   let editorPromise = null;
   let editorReady = false;
   let resolvedBase = '';
-  const V = '0.53.0-beta.24';
+  const V = '0.53.0';
   const FAIL_COOLDOWN_MS = 60000;
 
   const capturedSrc = (typeof document !== 'undefined' && document.currentScript && document.currentScript.src) || '';
@@ -7924,7 +7924,7 @@ header{display:flex;align-items:center;flex-wrap:wrap;position:relative;margin-b
   const fe = (v) => nf(v, 2);
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   // #148: abgeschlossene Tage im Browser merken. Schlüssel mit Kartenversion, ältere Versionen werden aufgeräumt
-  const RCACHE = 'ecr:0.53.0-beta.24:', RMEM = new Map();
+  const RCACHE = 'ecr:0.53.0:', RMEM = new Map();
   const rHash = (t) => { let x = 5381; for (let i = 0; i < t.length; i++) x = (Math.imul(x, 33) ^ t.charCodeAt(i)) >>> 0; return x.toString(36); };
   const rGet = (k) => {
     if (RMEM.has(k)) return RMEM.get(k);
@@ -9017,9 +9017,13 @@ header{display:flex;align-items:center;flex-wrap:wrap;position:relative;margin-b
 .detail b{color:var(--txt);font-weight:600}
 footer{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(160px,calc(50% - 5px)),1fr));grid-gap:10px;gap:10px;margin-top:14px;padding-top:14px;border-top:1px solid var(--stroke)}
 .stat{display:flex;flex-direction:column;padding:10px 13px;border-radius:15px;background:linear-gradient(150deg,rgba(var(--c,var(--ov)),.11),rgba(var(--c,var(--ov)),.015) 62%);border:1px solid rgba(var(--c,var(--ov)),.2);min-width:0}
-/* #95 (PV-Joe): Beschriftung links, Wert rechts. Passt beides nicht in eine Zeile, rutscht der Wert rechtsbündig darunter, nichts wird abgeschnitten */
-.sv{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;column-gap:10px;row-gap:2px;margin-top:auto;padding-top:6px;min-width:0}
-.sv>span{color:rgb(var(--mut));font-size:calc(.74rem*var(--ts,1));font-weight:500;white-space:nowrap}
+/* #95 (PV-Joe): Beschriftung links, Wert rechts, immer in einer Zeile. In schmalen Kacheln (Tablet hochkant) wird die Beschriftung etwas kleiner, statt den Wert in eine zweite Zeile zu schieben */
+.sv{display:flex;flex-wrap:nowrap;justify-content:space-between;align-items:baseline;column-gap:8px;row-gap:2px;margin-top:auto;padding-top:6px;min-width:0}
+.sv>span{color:rgb(var(--mut));font-size:calc(.74rem*var(--ts,1));font-weight:500;white-space:nowrap;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.stat{container-type:inline-size}
+@container (max-width:250px){.sv>span{font-size:calc(.68rem*var(--ts,1))}.stat .sv>b{font-size:calc(1rem*var(--ts,1))}}
+@container (max-width:200px){.sv{column-gap:6px}.sv>span{font-size:calc(.62rem*var(--ts,1))}.stat .sv>b{font-size:calc(.95rem*var(--ts,1))}.stat .sv small{font-size:calc(.62rem*var(--ts,1));margin-left:2px}}
+@container (max-width:150px){.sv{flex-wrap:wrap;row-gap:0}.sv>span{overflow:visible}}
 .stat b{flex:none;margin-left:auto;text-align:right;font-size:calc(1.1rem*var(--ts,1));font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
 .stat small{color:rgb(var(--mut));font-weight:500;font-size:calc(.72rem*var(--ts,1));margin-left:3px}
 .note{margin-top:10px;font-size:calc(.64rem*var(--ts,1));color:rgba(139,151,179,.7);text-align:center}
@@ -9107,7 +9111,7 @@ footer{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(160px,calc(
   const pastStore = (h) => { const k = h.connection || h.callWS; let m = PAST.get(k); if (!m) PAST.set(k, (m = new Map())); return m; };
   // Abgeschlossene Zeiträume zusätzlich im Browser speichern (#95): Bei langen Historien dauert es sonst nach jedem Neustart der App wieder Minuten.
   // Schlüssel mit Kartenversion und Einstellungen, damit nach einem Update oder geänderter Karte neu gerechnet wird
-  const CACHE = 'ecs:0.53.0-beta.24:';
+  const CACHE = 'ecs:0.53.0:';
   const hashOf = (t) => { let x = 5381; for (let i = 0; i < t.length; i++) x = (Math.imul(x, 33) ^ t.charCodeAt(i)) >>> 0; return x.toString(36); };
   const keepGet = (store, k) => {
     if (store.has(k)) return store.get(k);
@@ -10291,7 +10295,9 @@ footer{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(160px,calc(
         return dv;
       };
       const v = {
-        pv: one('pv', [c.pv_today], [c.pv_total]), imp: one('imp', [c.import_today], [c.grid_import_total]), exp: one('exp', [c.export_today], [c.grid_export_total]),
+        pv: one('pv', [c.pv_today], [c.pv_total]), imp: one('imp', [c.import_today], [c.grid_import_total]),
+        // #85/#282: ohne Einspeisezähler (Inselanlage, Nulleinspeisung) zählt die Einspeisung wie im Monat als 0, sonst blieb „Heute“ leer
+        exp: c.export_today || c.grid_export_total ? one('exp', [c.export_today], [c.grid_export_total]) : 0,
         chg: one('chg', c._chgD, c._chg) || 0, dis: one('dis', c._disD, c._dis) || 0, label: T('st.today'),
       };
       v.g2 = c._g2 ? this._tot(c._g2) || 0 : 0;
@@ -11551,7 +11557,7 @@ small{font-size:.55em;color:${C.mut};font-weight:600;margin-left:3px}
 .hxm,.hxg{display:flex;height:5px;border-radius:3px;overflow:hidden;background:${C.trk};margin-top:2px}.hxm i,.hxg i{display:block;height:100%}.hxg i{background:linear-gradient(90deg,rgb(var(--home)),rgb(var(--exp)));box-shadow:0 0 8px rgb(var(--home))}
 .hxs{width:100%;flex:1;min-height:40px;display:block;overflow:visible}
 .pn.live.ringm .big{display:none}
-@container (max-width:720px){.scene.rgs .rgw{width:100%;height:auto;justify-content:center}.scene.rgs .rgw .rg{width:min(300px,76cqw);height:auto;aspect-ratio:1;margin-left:20px}.hx{flex-basis:100%;margin:14px 0 0;padding-left:0}.hx:before,.hxb:before{display:none}}
+@container (max-width:720px){.scene.rgs .rgw{--pl:max(0px,calc((100cqw - 50px - min(300px,76cqw)) / 2));box-sizing:border-box;width:100%;height:auto;justify-content:flex-start;padding-left:var(--pl)}.scene.rgs .rgw .cab{left:calc(var(--cl,26px) + var(--pl))}.scene.rgs .rgw .rg{width:min(300px,76cqw);height:auto;aspect-ratio:1;margin-left:20px}.hx{flex-basis:100%;margin:14px 0 0;padding-left:0}.hx:before,.hxb:before{display:none}}
 @container (max-width:340px){.hx{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){.scene.rgs animateTransform{display:none}}
 .scene .rng{margin-left:auto;align-self:center;text-align:right;font-size:12px;color:${C.mut};padding-left:12px;white-space:nowrap}
@@ -11559,7 +11565,7 @@ small{font-size:.55em;color:${C.mut};font-weight:600;margin-left:3px}
 @keyframes evd{to{stroke-dashoffset:-28}}
 @keyframes evs{from{transform:translateX(-70px)}to{transform:translateX(220px)}}
 @media (prefers-reduced-motion:reduce){.scene.on .cab .f,.scene.on .car .sh,.scene.on .wb:before{animation:none}}
-.fit.rs .scene{height:96px}.fit.rs .scene .wb{width:24px;height:52px;margin-bottom:12px}.fit.rs .scene .cab{left:20px;width:46px;height:40px;bottom:16px}.fit.rs .scene .car{margin-left:30px}
+.fit.rs .scene{height:96px}.fit.rs .scene .wb{width:24px;height:52px;margin-bottom:12px}.fit.rs .scene{--cl:20px}.fit.rs .scene .cab{left:20px;width:46px;height:40px;bottom:16px}.fit.rs .scene .car{margin-left:30px}
 .fit.rs .hd{flex-wrap:wrap}.fit.rs .tabs{margin-left:0;width:100%;justify-content:space-between;margin-top:10px}.fit.rs .tab{flex:1}.fit.rs .scene .rng b{font-size:20px}
 .wbc{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}
 .seg{display:flex;background:rgba(var(--ov),.05);border:1px solid var(--stroke);border-radius:999px;padding:3px}

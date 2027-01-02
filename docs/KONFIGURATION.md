@@ -14,7 +14,8 @@ Mindestens `pv` **oder** `grid` ist nötig.
 
 
 <a id="acdc-hybrid-erste-beta-normale-ansicht"></a>
-### AC/DC-Hybrid (erste Beta, normale und 3D-Ansicht)
+<a id="acdc-hybrid-erste-beta-normale-und-3d-ansicht"></a>
+### AC/DC-Hybrid (normale und 3D-Ansicht)
 
 Für Anlagen mit AC-seitiger PV und DC-PV an einer gemeinsamen Akku-DC-Schiene, in normaler oder 3D-Ansicht. Der optionale Block `inverter:` aktiviert die getrennte Live-Bilanz. Ohne Block bleibt die Karte wie bisher. Im Editor unter **Alle Felder → AC/DC-Hybrid**; an jeder PV-Anlage zusätzlich die Kopplung auswählen.
 
@@ -56,7 +57,7 @@ Batterie bleibt positiv beim Laden, negativ beim Entladen. Netz bleibt positiv b
 
 Die Linien zeigen die Anschlussleistungen an der AC-Verteilung und DC-Schiene mit Richtung. Die Wechselrichterabgabe an die AC-Verteilung ist nicht automatisch Hausverbrauch. Wenn kein unabhängiger Haus-Sensor vorhanden ist, gilt die AC-Bilanz (AC-PV + Netz + WR-AC), nicht DC-PV plus Akku. Berechnete Werte erhalten ≈. Gültige gemessene und berechnete Anschlussleistungen ungleich 0 W werden gemäß der Animationseinstellung in Flussrichtung animiert. Ein nicht verfügbarer Messwert wird als — angezeigt, nicht als 0 W; unbekannte Flüsse und 0 W werden nicht animiert. Unter „Messwerte und Messpunkte“ stehen Messgrenze, Messwert und Herkunftskennzeichnung. Ein einzelner saldierter Nettoanschluss liefert noch keine exakte Herkunft eines PV-Teilflusses.
 
-**Grenzen der ersten Beta:** normale Ansicht oder `style: 3d` mit `grid: home`, maximal eine DC-PV-Rolle und ein saldierter Akkuanschluss (oder getrennte Lade-/Entladesensoren, beide erforderlich, falls kein Netto-Sensor vorhanden ist). Optional lassen sich Akkupakete an diesem gemeinsamen Anschluss darstellen. Ein zusätzlicher Netzanschluss oder inkompatible alte Topologieoptionen werden nicht mit dem Hybridpfad gemischt. Bei Kurzansicht und `compact: auto` unter 600 px erscheint ein Hinweis statt einer falschen AC-Bilanz. Für die normale oder 3D-Hybridansicht am Handy `compact: false` verwenden. Die 3D-Ansicht nutzt die bisherigen Haus-, PV-, Netz- und Akkugrafiken sowie den neutralen Hausring ohne unbelegte Herkunftsanteile. Die Hybridansicht zeigt die Live-Leistungen, den Ladestand, unabhängige Verbraucher und Gruppen. Die bisherigen Herkunftsprozente, Überschuss-Tipps, abgeleitete Tagesbilanz, Live-Trend und weitere Spezialfunktionen des alten AC-Modus sind im Hybridmodus nicht aktiv. Mit `why: true` öffnen die Fragezeichen an AC-PV, DC-PV, Netz und Akku messpunktbezogene Zusatzinformationen (Leistung, Richtung, Messstatus und verfügbare Prognose-/Akkuwerte). Sie zeigen bewusst keine unbelegten Herkunftsanteile. Fällt ein Leistungssensor in einer Verbrauchergruppe ohne eigenen Gesamtleistungssensor aus, bleiben bekannte positive Teilleistungen sichtbar und animiert; `≥` kennzeichnet die unvollständige Summe. `forecast_swap: true` stellt die Tagesprognosen für heute, morgen und übermorgen auch im Hybridmodus nebeneinander dar. Historie und PV-Ertragsstatistik bleiben separat (#144). Das Entfernen des `inverter`-Blocks kehrt zur bisherigen AC-Ansicht zurück; die übrigen Sensoren müssen dann zur AC-Bilanz passen.
+**Grenzen:** normale Ansicht oder `style: 3d` mit `grid: home`, maximal eine DC-PV-Rolle und ein saldierter Akkuanschluss (oder getrennte Lade-/Entladesensoren, beide erforderlich, falls kein Netto-Sensor vorhanden ist). Optional lassen sich Akkupakete an diesem gemeinsamen Anschluss darstellen. Ein zusätzlicher Netzanschluss oder inkompatible alte Topologieoptionen werden nicht mit dem Hybridpfad gemischt. Bei Kurzansicht und `compact: auto` unter 600 px erscheint ein Hinweis statt einer falschen AC-Bilanz. Für die normale oder 3D-Hybridansicht am Handy `compact: false` verwenden. Die 3D-Ansicht nutzt die bisherigen Haus-, PV-, Netz- und Akkugrafiken sowie den neutralen Hausring ohne unbelegte Herkunftsanteile. Die Hybridansicht zeigt die Live-Leistungen, den Ladestand, unabhängige Verbraucher und Gruppen. Die bisherigen Herkunftsprozente, Überschuss-Tipps, abgeleitete Tagesbilanz, Live-Trend und weitere Spezialfunktionen des alten AC-Modus sind im Hybridmodus nicht aktiv. Mit `why: true` öffnen die Fragezeichen an AC-PV, DC-PV, Netz und Akku messpunktbezogene Zusatzinformationen (Leistung, Richtung, Messstatus und verfügbare Prognose-/Akkuwerte). Sie zeigen bewusst keine unbelegten Herkunftsanteile. Fällt ein Leistungssensor in einer Verbrauchergruppe ohne eigenen Gesamtleistungssensor aus, bleiben bekannte positive Teilleistungen sichtbar und animiert; `≥` kennzeichnet die unvollständige Summe. `forecast_swap: true` stellt die Tagesprognosen für heute, morgen und übermorgen auch im Hybridmodus nebeneinander dar. Historie und PV-Ertragsstatistik bleiben separat (#144). Das Entfernen des `inverter`-Blocks kehrt zur bisherigen AC-Ansicht zurück; die übrigen Sensoren müssen dann zur AC-Bilanz passen.
 
 
 ### Optionale Darstellung der Hybridansicht
@@ -746,7 +747,7 @@ generator:
 
 ### Aussehen: `look`
 
-Seit beta.24 sehen alle Karten einheitlich aus: Donuts im Glas-Stil, getönte Kacheln, derselbe Zeitraum-Umschalter und Balken mit Verlauf ([#95](https://github.com/msucimaker3112/energy-cockpit/issues/95)). Gilt für Statistik, Geräte, Raum-Abrechnung und E-Auto-Karte. Wer das bisherige Aussehen einer Karte behalten will:
+Seit 0.53.0 sehen alle Karten einheitlich aus: Donuts im Glas-Stil, getönte Kacheln, derselbe Zeitraum-Umschalter und Balken mit Verlauf ([#95](https://github.com/msucimaker3112/energy-cockpit/issues/95)). Gilt für Statistik, Geräte, Raum-Abrechnung und E-Auto-Karte. Wer das bisherige Aussehen einer Karte behalten will:
 
 ```yaml
 look: classic
@@ -1399,7 +1400,16 @@ pv_history_name: AC-Abgabe               # Bezeichnung in der Legende, sonst "Hi
 
 **`pv_history`:** Füllt nur die Monatsbalken und *Solar gesamt*. Mit `pv_history_until` kommen die Monate bis einschließlich zum Stichtag aus der Historie, ohne Stichtag nur Monate, für die `pv_total` keine Werte hat. So hat jeder Monat genau eine Quelle. Historien-Balken sind blau. Geldwerte, Autarkie und Batterie rechnen weiter nur mit `pv_total`, weil für alte Monate Netz- und Speicherdaten fehlen. Für die Amortisation gibt es `earned_before_eur`. Die Statistik muss Zählerwerte (`sum`) in kWh, Wh oder MWh enthalten.
 
-**Altdaten importieren:** Die Karte hat keinen eigenen Import. Altdaten kommen als CSV aus InfluxDB, Grafana oder der Hersteller-Cloud und werden mit der Community-Integration *Import Statistics* (Marketplace oder HACS) in die Langzeitstatistik übernommen. Vorher ein Backup machen. Die `sum`-Werte müssen fortlaufend hochzählen, sonst entstehen Sprünge.
+**Altdaten importieren:** Die Karte hat keinen eigenen Import. Altdaten kommen als CSV aus InfluxDB, Grafana oder der Hersteller-Cloud und werden mit der Community-Integration *Import Statistics* (Marketplace oder HACS) in die Langzeitstatistik übernommen. Vorher ein Backup machen. Am einfachsten ist der **Delta-Import**: Jede Zeile enthält die Menge eines Zeitraums (z. B. eines Tages), die Integration rechnet die fortlaufenden Zählerstände selbst. Importiert wird auf die Gesamtzähler, die auch in der Karte stehen (`pv_total`, `grid_import_total`, `grid_export_total`), in deren Einheit (meist kWh) und mit voller Stunde als Zeitpunkt:
+
+```
+statistic_id	unit	start	delta
+sensor.pv_gesamt	kWh	28.01.2020 00:00	1.189
+sensor.netz_bezug_gesamt	kWh	28.01.2020 00:00	44.99
+sensor.netz_einspeisung_gesamt	kWh	28.01.2020 00:00	0.079
+```
+
+Hausverbrauch und Eigenverbrauch braucht es nicht, die Karte rechnet sie aus Erzeugung, Bezug und Einspeisung. Ältere Daten vor dem ersten Eintrag in Home Assistant sind erlaubt. Mit demselben Weg lassen sich auch Lücken korrigieren, etwa nach einem Ausfall: Überlappende Stunden werden überschrieben. Die importierten Mengen sollten dann zusammen genauso groß sein wie vorher, sonst entsteht in der Stunde danach ein Sprung. Wer stattdessen `sum` importiert, braucht fortlaufend hochzählende Werte. Details: [Zähler importieren](https://github.com/klausj1/homeassistant-statistics/blob/main/docs/user/counters.md).
 
 **Grenzen:**
 - Geldwerte älterer Zeiträume rechnen mit dem **heutigen** Preis, die Karte weist darauf hin.
