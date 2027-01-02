@@ -1,6 +1,7 @@
 # Änderungsprotokoll
 
-## Unveröffentlicht
+## 0.53.1
+Fehlerbehebung zu 0.53.0.
 - **Statistik, Gas im Jahr mit `long_term`** ([#286](https://github.com/msucimaker3112/energy-cockpit/issues/286)): Beim Blick auf ein früheres Jahr (z. B. 2026) standen die Gasbalken beim laufenden Jahr, also nur im Januar. Die Summe stimmte. Jetzt zeigen die zwölf Balken das gewählte Jahr.
 
 ## 0.53.0
